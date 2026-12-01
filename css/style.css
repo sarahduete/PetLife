@@ -11,6 +11,8 @@
     --color-orange: #F47732;
     --color-orange-hover: #DD6024;
     --color-accent: #F6A15D;
+    --color-excluir: #ff0000;
+    --color-excluir-hover: #ad0d0d;
 
     --color-dark: #17354A;
     --color-muted: #647785;
@@ -406,4 +408,261 @@ body.login-page,
         overflow-x: auto;
         white-space: nowrap;
     }
+}
+
+/* =========================================
+   MODAL DE EDIÇÃO - PETLIFE ADMIN
+========================================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    inset: 0;
+
+    background: rgba(16, 52, 72, 0.65);
+    backdrop-filter: blur(3px);
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+/* Conteúdo do modal */
+.modal-conteudo {
+    background: var(--color-card-bg);
+
+    width: 100%;
+    max-width: 550px;
+
+    max-height: 85vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    padding: 35px;
+    border-radius: var(--radius-lg);
+
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-hover);
+
+    position: relative;
+
+    animation: modalEntrada 0.3s ease;
+}
+
+/* Título */
+.modal-conteudo h2 {
+    font-family: var(--font-logo);
+    color: var(--color-primary);
+
+    font-size: 1.7rem;
+    font-weight: 800;
+
+    margin-bottom: 25px;
+    padding-bottom: 12px;
+
+    border-bottom: 2px solid var(--color-border);
+}
+
+/* Botão fechar */
+.fechar {
+    position: absolute;
+
+    top: 20px;
+    right: 25px;
+
+    font-size: 28px;
+    font-weight: bold;
+
+    color: var(--color-muted);
+
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.fechar:hover {
+    color: var(--color-orange);
+    transform: scale(1.15);
+}
+
+/* Formulário do modal */
+.modal-conteudo form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    background: transparent;
+    border: none;
+
+    padding: 0;
+    margin: 0;
+}
+
+/* Labels */
+.modal-conteudo label {
+    font-family: var(--font-sub);
+    font-size: 0.85rem;
+    font-weight: 700;
+
+    color: var(--color-primary);
+
+    margin-bottom: -6px;
+}
+
+/* Inputs */
+.modal-conteudo input {
+    width: 100%;
+
+    padding: 12px 16px;
+
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    background: var(--color-bg-light);
+    color: var(--color-dark);
+
+    font-size: 0.95rem;
+
+    transition: var(--transition-fast);
+}
+
+.modal-conteudo input:focus {
+    outline: none;
+
+    border-color: var(--color-primary);
+
+    background: var(--white);
+
+    box-shadow: 0 0 0 4px rgba(23, 68, 93, 0.1);
+}
+
+/* Área dos botões */
+.botoes-modal {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 15px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--color-border);
+}
+
+/* Botões do modal */
+.botoes-modal button {
+    grid-column: auto;
+
+    padding: 12px 22px;
+
+    border-radius: var(--radius-full);
+
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: var(--transition-bounce);
+}
+
+/* Cancelar */
+#cancelar {
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+
+    box-shadow: none;
+}
+
+#cancelar:hover {
+    background: var(--color-border);
+    transform: translateY(-2px);
+}
+
+/* Salvar */
+#salvar {
+    background: var(--color-orange);
+    color: var(--white);
+
+    box-shadow: 0 4px 15px rgba(244, 119, 50, 0.25);
+}
+
+#salvar:hover {
+    background: var(--color-orange-hover);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 20px rgba(244, 119, 50, 0.35);
+}
+
+/* Botão excluir */
+.btn-excluir {
+    grid-column: 1 / -1;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 14px 28px;
+
+    border-radius: var(--radius-full);
+
+    font-weight: 700;
+    font-size: 0.95rem;
+
+    cursor: pointer;
+    border: none;
+
+    background-color: var(--color-excluir);
+    color: var(--white);
+
+    box-shadow: 0 4px 15px rgba(244, 119, 50, 0.25);
+
+    transition: var(--transition-bounce);
+}
+
+.btn-excluir:hover {
+    background-color: var(--color-excluir-hover);
+
+    /* transform: translateY(-2px); */
+
+    box-shadow: 0 8px 20px rgba(244, 119, 50, 0.35);
+}
+
+/* Animação */
+@keyframes modalEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(-15px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+
+    .modal {
+        align-items: flex-start;
+    }
+
+    .modal-conteudo {
+        padding: 25px 20px;
+        max-height: calc(100vh - 40px);
+    }
+
+    .botoes-modal {
+        flex-direction: column-reverse;
+    }
+
+    .botoes-modal button {
+        width: 100%;
+    }
+
 }
