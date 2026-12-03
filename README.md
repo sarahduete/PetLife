@@ -4,7 +4,7 @@
 
 Projeto desenvolvido com a proposta de criar um site para uma clínica veterinária, apresentando seus serviços e oferecendo aos visitantes uma forma simples de conhecer a clínica.
 
-🔗 **[Acessar o site](petlife-y5a7.onrender.com)**
+🔗 **[Acessar o site](https://petlife-y5a7.onrender.com/)**
 
 ---
 
